@@ -1,0 +1,51 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage
+*.log
+
+# Local source-code recovery copies
+*.bak
+*.bak-*
+*.backup
+*.backup-*
+
+# Database backups and local database files
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Local restore/test artefacts
+VeesTasteRestoreTest/
+# Private credentials and signing keys
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tooling and package-manager artefacts
+.vite/
+.vercel/
+npm-debug.log*
+# Additional local recovery copies
+*.bak_*
+*.before-*
+*encoding-backup*
+*control-character-backup*
+*final-backup*
+
+# Generated TypeScript build metadata
+*.tsbuildinfo
+
+# Local diagnostic and migration recovery artefacts
+backend/Untitled
+backend/ping.ts
+backend/test-prisma-connection.cjs
+backend/refund-migration-inspection.sql
+backend/migration-record-backup-*.json

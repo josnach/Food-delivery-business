@@ -1,0 +1,803 @@
+﻿.admin-promotions-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--admin-text, #26342d);
+}
+
+.admin-promotions-heading,
+.admin-promotion-editor-heading,
+.admin-promotions-list-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.admin-promotions-heading h2,
+.admin-promotion-editor-heading h3,
+.admin-promotions-list-heading h3 {
+  margin: 6px 0;
+  color: var(--admin-heading, #173b2d);
+}
+
+.admin-promotions-heading p,
+.admin-promotion-editor-heading p {
+  margin: 0;
+  color: #778078;
+  line-height: 1.6;
+}
+
+.admin-promotions-refresh,
+.admin-promotion-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #e4e8e2;
+  border-radius: 9px;
+  background: #fff;
+  color: #294536;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-promotions-refresh:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.admin-promotions-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-promotions-stats article {
+  padding: 19px 20px;
+  border: 1px solid #e9ece6;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.admin-promotions-stats article span {
+  display: block;
+  margin-bottom: 9px;
+  color: #7c857e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.admin-promotions-stats article strong {
+  color: #173b2d;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.admin-promotions-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.admin-promotions-alert span {
+  flex: 1;
+}
+
+.admin-promotions-alert button {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.admin-promotions-alert.error {
+  border: 1px solid #f0d2cd;
+  background: #fff5f3;
+  color: #a33d2d;
+}
+
+.admin-promotions-alert.success {
+  border: 1px solid #d6e9dc;
+  background: #f1f8f3;
+  color: #27613b;
+}
+
+.admin-promotion-editor {
+  scroll-margin-top: 24px;
+  padding: 23px;
+  border: 1px solid #e7e9e2;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(24, 48, 34, .035);
+}
+
+.admin-promotion-editor-heading {
+  margin-bottom: 22px;
+}
+
+.admin-promotion-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.admin-promotion-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #34443a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-promotion-form-grid label.wide {
+  grid-column: 1 / -1;
+}
+
+.admin-promotion-form-grid input,
+.admin-promotion-form-grid select {
+  width: 100%;
+  min-height: 43px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #dfe5dc;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #26372c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.admin-promotion-form-grid input:focus,
+.admin-promotion-form-grid select:focus {
+  border-color: #b88632;
+  box-shadow: 0 0 0 3px rgba(184, 134, 50, .12);
+}
+
+.admin-promotion-form-grid small,
+.admin-promotion-active-toggle small {
+  color: #879087;
+  font-size: 11px;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+.admin-promotion-active-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #e9ece6;
+  border-radius: 9px;
+  background: #fbfcfa;
+  cursor: pointer;
+}
+
+.admin-promotion-active-toggle input {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: #173b2d;
+}
+
+.admin-promotion-active-toggle span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-promotion-active-toggle b {
+  color: #314439;
+  font-size: 12px;
+}
+
+.admin-promotion-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 19px;
+}
+
+.admin-promotion-form-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 8px;
+  background: #173b2d;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-promotion-form-actions button:hover {
+  background: #24543e;
+}
+
+.admin-promotion-form-actions button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.admin-promotions-list-heading {
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8ebe5;
+}
+
+.admin-promotions-list-heading > span {
+  color: #778078;
+  font-size: 12px;
+}
+
+.admin-promotions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.admin-promotion-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px;
+  border: 1px solid #e8ebe5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-promotion-card-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-promotion-card-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.admin-promotion-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a47424;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .07em;
+}
+
+.admin-promotion-card-title h4 {
+  margin: 7px 0 3px;
+  color: #24382c;
+  font-size: 15px;
+}
+
+.admin-promotion-card-title p {
+  margin: 0;
+  color: #7c857e;
+  font-size: 12px;
+}
+
+.admin-promotion-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #f0f2ef;
+  color: #667168;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.admin-promotion-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.admin-promotion-status.active {
+  background: #eaf5ed;
+  color: #287044;
+}
+
+.admin-promotion-status.scheduled {
+  background: #fff5e4;
+  color: #94661c;
+}
+
+.admin-promotion-status.expired,
+.admin-promotion-status.inactive,
+.admin-promotion-status.limit-reached {
+  background: #f4eeee;
+  color: #92534a;
+}
+
+.admin-promotion-discount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: #a47424;
+}
+
+.admin-promotion-discount strong {
+  font-size: 14px;
+}
+
+.admin-promotion-details,
+.admin-promotion-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  color: #778078;
+  font-size: 11px;
+}
+
+.admin-promotion-dates {
+  margin-top: 7px;
+  color: #929a93;
+}
+
+.admin-promotion-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-promotion-card-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 35px;
+  min-width: 112px;
+  padding: 0 11px;
+  border: 1px solid #e2e7df;
+  border-radius: 7px;
+  background: #fff;
+  color: #405346;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-promotion-card-actions button.edit:hover {
+  border-color: #c7a15d;
+  color: #956b25;
+}
+
+.admin-promotion-card-actions button.deactivate {
+  border-color: #efd9d5;
+  color: #a34d40;
+}
+
+.admin-promotion-card-actions button.activate {
+  border-color: #d5e7d9;
+  color: #287044;
+}
+
+.admin-promotion-card-actions button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.admin-promotions-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 170px;
+  padding: 25px;
+  border: 1px dashed #dce3d9;
+  border-radius: 12px;
+  background: #fff;
+  color: #8a958b;
+  text-align: center;
+}
+
+.admin-promotions-empty h3 {
+  margin: 3px 0 0;
+  color: #34483a;
+  font-size: 15px;
+}
+
+.admin-promotions-empty p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.admin-promotions-page button:focus-visible {
+  outline: 3px solid rgba(184, 134, 50, .3);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .admin-promotions-heading,
+  .admin-promotion-editor-heading {
+    flex-direction: column;
+  }
+
+  .admin-promotions-stats {
+    gap: 9px;
+  }
+
+  .admin-promotions-stats article {
+    padding: 14px;
+  }
+
+  .admin-promotions-stats article strong {
+    font-size: 22px;
+  }
+
+  .admin-promotion-editor {
+    padding: 17px;
+  }
+
+  .admin-promotion-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-promotion-card-actions {
+    flex-direction: row;
+  }
+
+  .admin-promotion-card-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-promotions-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-promotion-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-promotion-form-grid label.wide {
+    grid-column: auto;
+  }
+
+  .admin-promotion-card-title {
+    flex-direction: column;
+  }
+
+  .admin-promotion-card-actions {
+    flex-direction: column;
+  }
+}
+
+/* Promotion performance reporting */
+.admin-promotion-report {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: #fffdf8;
+  border: 1px solid rgba(184, 134, 50, 0.2);
+  border-radius: 18px;
+}
+
+.admin-promotion-report-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-promotion-report-heading h2 {
+  margin: 0 0 6px;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+}
+
+.admin-promotion-report-heading p {
+  margin: 0;
+  color: #7b817b;
+  font-size: 13px;
+}
+
+.admin-promotion-report-heading > span {
+  color: #8b672d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-promotion-report-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-promotion-report-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #59645d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-promotion-report-filters input {
+  min-height: 42px;
+  padding: 8px 12px;
+  color: #26342d;
+  background: #fff;
+  border: 1px solid #e4dfd3;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.admin-promotion-report-filters button {
+  min-height: 42px;
+  padding: 0 16px;
+  color: #173b2d;
+  background: #f5f0e5;
+  border: 1px solid #e7d8b8;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-promotion-report-filters button:hover {
+  background: #eee3cd;
+}
+
+.admin-promotion-report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-promotion-report-summary article {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px;
+  background: #f8f5ed;
+  border: 1px solid #eee6d6;
+  border-radius: 12px;
+}
+
+.admin-promotion-report-summary article span {
+  color: #777e77;
+  font-size: 12px;
+}
+
+.admin-promotion-report-summary article strong {
+  color: #173b2d;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.admin-promotion-report-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #eee8dc;
+  border-radius: 12px;
+}
+
+.admin-promotion-report-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-promotion-report-table th {
+  padding: 13px 15px;
+  color: #68736b;
+  background: #f7f4ed;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.admin-promotion-report-table td {
+  padding: 14px 15px;
+  color: #46534a;
+  border-top: 1px solid #f0ece3;
+  font-size: 13px;
+}
+
+.admin-promotion-report-table td strong {
+  color: #173b2d;
+}
+
+.admin-promotion-report-empty {
+  padding: 28px 15px !important;
+  color: #858b84 !important;
+  text-align: center;
+}
+
+.admin-promotion-report-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  color: #9b3838;
+  background: #fff0ee;
+  border: 1px solid #f2d1cd;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .admin-promotion-report {
+    padding: 18px;
+  }
+
+  .admin-promotion-report-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-promotion-report-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-promotion-report-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-promotion-report-filters label,
+  .admin-promotion-report-filters input,
+  .admin-promotion-report-filters button {
+    width: 100%;
+  }
+}
+/* Promotion analytics */
+.admin-promotion-analytics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-promotion-analytics-card,
+.admin-promotion-monthly-trends {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eee6d6;
+  border-radius: 14px;
+}
+
+.admin-promotion-analytics-card h3,
+.admin-promotion-monthly-trends h3 {
+  margin: 0 0 16px;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+}
+
+.admin-promotion-analytics-card > p,
+.admin-promotion-monthly-trends > p {
+  color: #858b84;
+  font-size: 13px;
+}
+
+.admin-promotion-ranking-row,
+.admin-promotion-month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid #f0ece3;
+}
+
+.admin-promotion-ranking-row > div,
+.admin-promotion-month-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.admin-promotion-ranking-row > div strong,
+.admin-promotion-month-row > div strong {
+  color: #173b2d;
+  font-size: 13px;
+}
+
+.admin-promotion-ranking-row > div span,
+.admin-promotion-month-row > div span {
+  color: #858b84;
+  font-size: 12px;
+}
+
+.admin-promotion-ranking-row > strong,
+.admin-promotion-month-row > strong {
+  color: #9a702e;
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin-promotion-monthly-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-promotion-export {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-promotion-export button {
+  min-height: 42px;
+  padding: 0 18px;
+  color: #fff;
+  background: #173b2d;
+  border: 1px solid #173b2d;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-promotion-export button:hover:not(:disabled) {
+  background: #0e291f;
+}
+
+.admin-promotion-export button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .admin-promotion-analytics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-promotion-analytics-card,
+  .admin-promotion-monthly-trends {
+    padding: 16px;
+  }
+
+  .admin-promotion-ranking-row,
+  .admin-promotion-month-row {
+    align-items: flex-start;
+  }
+}

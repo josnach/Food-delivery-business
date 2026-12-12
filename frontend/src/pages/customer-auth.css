@@ -1,0 +1,1029 @@
+.vt-auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background:
+    radial-gradient(circle at top left, rgba(216, 173, 89, 0.14), transparent 38%),
+    linear-gradient(145deg, #fbf8f0, #f2ecdf);
+}
+
+.vt-auth-card {
+  width: min(100%, 480px);
+  padding: 46px 36px 30px;
+  text-align: center;
+  background: #fffefa;
+  border: 1px solid rgba(184, 134, 50, 0.24);
+  border-radius: 18px;
+  box-shadow: 0 20px 65px rgba(35, 42, 32, 0.09);
+}
+
+.vt-auth-brand {
+  display: inline-block;
+  margin-bottom: 42px;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.vt-auth-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vt-auth-icon {
+  margin-bottom: 20px;
+}
+
+.vt-auth-icon-loading {
+  color: #b88632;
+  animation: vt-auth-spin 1.2s linear infinite;
+}
+
+.vt-auth-icon-success {
+  color: #23734b;
+}
+
+.vt-auth-icon-error {
+  color: #b45335;
+}
+
+.vt-auth-status h1 {
+  margin: 0 0 13px;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 5vw, 30px);
+  line-height: 1.25;
+}
+
+.vt-auth-status p {
+  max-width: 360px;
+  margin: 0;
+  color: #68665f;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.vt-auth-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 24px;
+  border: 1px solid #173b2d;
+  border-radius: 8px;
+  background: #173b2d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.vt-auth-button:hover {
+  border-color: #b88632;
+  background: #0e291f;
+  transform: translateY(-1px);
+}
+
+.vt-auth-footer {
+  margin: 42px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(184, 134, 50, 0.2);
+  color: #918a7d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+@keyframes vt-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .vt-auth-card {
+    padding: 36px 22px 25px;
+  }
+
+  .vt-auth-brand {
+    margin-bottom: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-auth-icon-loading {
+    animation: none;
+  }
+
+  .vt-auth-button {
+    transition: none;
+  }
+}
+/* Customer account page */
+.vt-account-card {
+  width: min(100%, 510px);
+}
+
+.vt-account-heading {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.vt-account-heading .vt-auth-icon {
+  margin-bottom: 12px;
+}
+
+.vt-account-heading h1 {
+  margin: 0 0 9px;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(25px, 5vw, 32px);
+}
+
+.vt-account-heading p {
+  margin: 0;
+  color: #77736a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.vt-account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(184, 134, 50, 0.2);
+  border-radius: 9px;
+  background: #f8f5ee;
+}
+
+.vt-account-tabs button {
+  min-height: 43px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #68665f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vt-account-tabs button.active {
+  background: #173b2d;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(23, 59, 45, 0.12);
+}
+
+.vt-account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  text-align: left;
+}
+
+.vt-account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #333d35;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vt-account-form input {
+  width: 100%;
+  min-height: 47px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  border: 1px solid #dedbd2;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #26352d;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.vt-account-form input:focus {
+  border-color: #b88632;
+  box-shadow: 0 0 0 3px rgba(184, 134, 50, 0.12);
+}
+
+.vt-auth-optional,
+.vt-auth-field-hint {
+  color: #89857b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.vt-account-submit {
+  width: 100%;
+  gap: 9px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.vt-account-submit:disabled,
+.vt-auth-text-button:disabled,
+.vt-auth-secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.vt-auth-inline-spinner {
+  animation: vt-auth-spin 1.2s linear infinite;
+}
+
+.vt-auth-alert {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.vt-auth-alert-error {
+  border: 1px solid #edc9c1;
+  background: #fff5f2;
+  color: #9b392b;
+}
+
+.vt-auth-alert-success {
+  border: 1px solid #c8dfce;
+  background: #f1f8f2;
+  color: #27623b;
+}
+
+.vt-verification-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 20px 0;
+  padding: 17px;
+  border: 1px solid rgba(184, 134, 50, 0.3);
+  border-radius: 9px;
+  background: #fbf7ed;
+  color: #9b7027;
+  text-align: left;
+}
+
+.vt-verification-notice > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.vt-verification-notice strong {
+  color: #173b2d;
+  font-size: 14px;
+}
+
+.vt-verification-notice p {
+  margin: 7px 0 10px;
+  color: #68665f;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.vt-auth-text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #91651f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.vt-account-back {
+  display: block;
+  margin-top: 22px;
+  color: #716c61;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.vt-account-back:hover {
+  color: #a87928;
+}
+
+.vt-account-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 25px 0;
+  border: 1px solid #e9e4d9;
+  border-radius: 9px;
+  text-align: left;
+}
+
+.vt-account-detail {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  color: #a87928;
+}
+
+.vt-account-detail + .vt-account-detail {
+  border-top: 1px solid #eee9df;
+}
+
+.vt-account-detail > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vt-account-detail span {
+  color: #89857b;
+  font-size: 12px;
+}
+
+.vt-account-detail strong {
+  overflow-wrap: anywhere;
+  color: #26352d;
+  font-size: 14px;
+}
+
+.vt-account-addresses {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.vt-account-addresses h2 {
+  margin: 0 0 13px;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+}
+
+.vt-account-addresses > p {
+  color: #77736a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vt-account-address {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+  padding: 13px;
+  border: 1px solid #e9e4d9;
+  border-radius: 8px;
+  color: #68665f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vt-account-address strong {
+  color: #173b2d;
+}
+
+.vt-account-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.vt-account-actions .vt-auth-button {
+  margin-top: 22px;
+}
+
+.vt-auth-secondary-button {
+  min-height: 45px;
+  border: 1px solid #dedbd2;
+  border-radius: 8px;
+  background: #fff;
+  color: #68665f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vt-auth-secondary-button:hover {
+  border-color: #b88632;
+  color: #91651f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-account-form input,
+  .vt-auth-inline-spinner {
+    transition: none;
+    animation: none;
+  }
+}
+/* Customer account order history */
+.vt-account-orders {
+  margin-top: 28px;
+  text-align: left;
+}
+
+.vt-account-orders-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vt-account-orders-heading h2 {
+  margin: 0;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+}
+
+.vt-account-orders-heading > span {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #f5efe2;
+  color: #91651f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vt-account-orders-message,
+.vt-account-orders-empty,
+.vt-account-orders-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px;
+  border: 1px solid #e9e4d9;
+  border-radius: 9px;
+  color: #77736a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vt-account-orders-empty {
+  display: block;
+}
+
+.vt-account-orders-empty p {
+  margin: 0 0 7px;
+}
+
+.vt-account-orders-empty a {
+  color: #91651f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vt-account-orders-error {
+  border-color: #edc9c1;
+  background: #fff5f2;
+  color: #9b392b;
+}
+
+.vt-account-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.vt-account-order {
+  padding: 15px;
+  border: 1px solid #e9e4d9;
+  border-radius: 9px;
+  background: #fffefa;
+}
+
+.vt-account-order-top,
+.vt-account-order-payment,
+.vt-account-order-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vt-account-order-top > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vt-account-order-top strong {
+  color: #173b2d;
+  font-size: 14px;
+}
+
+.vt-account-order-top > div > span,
+.vt-account-order-bottom > span {
+  color: #89857b;
+  font-size: 11px;
+}
+
+.vt-account-order-status {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #f5efe2;
+  color: #91651f;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.vt-account-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 15px 0;
+  padding: 12px 0;
+  border-top: 1px solid #eee9df;
+  border-bottom: 1px solid #eee9df;
+}
+
+.vt-account-order-items > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #68665f;
+  font-size: 12px;
+}
+
+.vt-account-order-items strong {
+  flex-shrink: 0;
+  color: #26352d;
+}
+
+.vt-account-order-payment {
+  color: #77736a;
+  font-size: 12px;
+}
+
+.vt-account-order-payment strong {
+  color: #173b2d;
+  font-size: 15px;
+}
+
+.vt-account-order-bottom {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #eee9df;
+}
+
+.vt-account-order-track {
+  color: #91651f;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vt-account-order-track:hover {
+  color: #173b2d;
+  text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+  .vt-account-order-top,
+  .vt-account-order-payment {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* Customer saved-address management */
+.vt-account-addresses-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.vt-account-addresses-heading h2 {
+  margin-bottom: 0;
+}
+
+.vt-address-add-button,
+.vt-address-actions button {
+  border: 1px solid #d8c59e;
+  border-radius: 7px;
+  background: #fff;
+  color: #76551e;
+  padding: 8px 11px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vt-address-add-button:hover,
+.vt-address-actions button:hover {
+  border-color: #b88632;
+  background: #fbf7ed;
+}
+
+.vt-address-actions button:disabled,
+.vt-address-add-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.vt-address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.vt-address-actions .vt-address-delete {
+  border-color: #e7c9c4;
+  color: #a33e34;
+}
+
+.vt-address-success,
+.vt-address-error {
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vt-address-success {
+  background: #edf6ef;
+  color: #23623a;
+}
+
+.vt-address-error {
+  background: #fff0ed;
+  color: #a33e34;
+}
+
+.vt-address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #e5dcc9;
+  border-radius: 10px;
+  background: #fdfbf6;
+  text-align: left;
+}
+
+.vt-address-form h3 {
+  margin: 0 0 3px;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px;
+}
+
+.vt-address-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #55564e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vt-address-form input:not([type="checkbox"]),
+.vt-address-form textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 11px;
+  border: 1px solid #dedbd2;
+  border-radius: 7px;
+  background: #fff;
+  color: #26352d;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.vt-address-form textarea {
+  resize: vertical;
+}
+
+.vt-address-form input:focus,
+.vt-address-form textarea:focus {
+  outline: 2px solid #d8ad59;
+  outline-offset: 1px;
+}
+
+.vt-address-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vt-address-form .vt-address-default-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+
+.vt-address-default-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: #173b2d;
+}
+
+.vt-address-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.vt-address-form-actions button {
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid #173b2d;
+  border-radius: 7px;
+  background: #173b2d;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vt-address-form-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.vt-address-form-actions .vt-address-cancel {
+  border-color: #dedbd2;
+  background: #fff;
+  color: #68665f;
+}
+
+@media (max-width: 520px) {
+  .vt-address-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vt-account-addresses-heading {
+    align-items: flex-start;
+  }
+}
+
+/* Customer account order-history refinements */
+.vt-account-orders-error {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vt-account-orders-retry {
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid #c59b50;
+  border-radius: 7px;
+  background: #fff;
+  color: #76521c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vt-account-orders-retry:hover {
+  background: #faf7f0;
+}
+
+.vt-account-orders-retry:focus-visible {
+  outline: 3px solid rgba(197, 155, 80, 0.35);
+  outline-offset: 2px;
+}
+
+.vt-account-order-status.is-success,
+.vt-account-payment-status.is-success {
+  background: #e8f3eb;
+  color: #24613a;
+}
+
+.vt-account-order-status.is-danger,
+.vt-account-payment-status.is-danger {
+  background: #fff0ed;
+  color: #a33e31;
+}
+
+.vt-account-order-status.is-warning,
+.vt-account-payment-status.is-warning {
+  background: #fff5df;
+  color: #8a641d;
+}
+
+.vt-account-order-status.is-progress,
+.vt-account-payment-status.is-progress,
+.vt-account-order-status.is-neutral,
+.vt-account-payment-status.is-neutral {
+  background: #edf2ee;
+  color: #315342;
+}
+
+.vt-account-payment-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Customer account accessibility and responsive polish */
+.vt-address-add-button:focus-visible,
+.vt-address-actions button:focus-visible,
+.vt-address-form-actions button:focus-visible {
+  outline: 3px solid #c59b50;
+  outline-offset: 3px;
+}
+
+.vt-address-form input:not([type="checkbox"]):focus-visible,
+.vt-address-form textarea:focus-visible {
+  outline: 2px solid #c59b50;
+  outline-offset: 2px;
+}
+
+.vt-account-address,
+.vt-account-address span {
+  overflow-wrap: anywhere;
+}
+
+.vt-address-form-actions button {
+  min-width: 112px;
+}
+
+@media (max-width: 520px) {
+  .vt-address-form {
+    padding: 13px;
+  }
+
+  .vt-address-form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vt-address-form-actions button {
+    width: 100%;
+  }
+
+  .vt-address-actions button {
+    min-height: 38px;
+  }
+}
+/* Customer profile editor */
+.vt-profile-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 10px;
+}
+
+.vt-profile-editor-heading h2 {
+  margin: 0;
+  color: #173b2d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+}
+
+.vt-profile-edit-button {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #c59b50;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #173b2d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vt-profile-edit-button:hover {
+  background: #f5ecd9;
+}
+
+.vt-profile-form {
+  margin: 12px 0 20px;
+}
+
+.vt-profile-form small {
+  color: #77736a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.vt-profile-message,
+.vt-profile-error {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vt-profile-message {
+  color: #23633e;
+}
+
+.vt-profile-error {
+  color: #a12d27;
+}
+
+.vt-profile-edit-button:focus-visible {
+  outline: 3px solid #c59b50;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .vt-profile-editor-heading {
+    align-items: center;
+  }
+
+  .vt-profile-edit-button {
+    min-height: 42px;
+  }
+}
+/* Customer password management */
+.vt-account-security {
+  margin: 26px 0 24px;
+  padding: 20px;
+  border: 1px solid #e9e1d2;
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+.vt-account-security .vt-profile-editor-heading {
+  margin: 0 0 8px;
+}
+
+.vt-security-description {
+  margin: 0 0 16px;
+  color: #77736a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vt-password-form {
+  margin: 0;
+}
+
+.vt-password-form small {
+  color: #77736a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.vt-forgot-password {
+  margin: -4px 0 18px;
+  text-align: right;
+}
+
+.vt-forgot-password a {
+  color: #8b682d;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vt-forgot-password a:hover {
+  text-decoration: underline;
+}
+
+.vt-account-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.vt-account-security input:focus-visible,
+.vt-forgot-password a:focus-visible {
+  outline: 3px solid #c59b50;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .vt-account-security {
+    padding: 14px;
+  }
+
+  .vt-forgot-password {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,230 @@
+﻿.admin-followups-page {
+  display: grid;
+  gap: 18px;
+  color: #292b25;
+}
+
+.admin-followups-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.admin-followups-header h1 {
+  margin: 5px 0 7px;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: #173b2d;
+}
+
+.admin-followups-header p {
+  max-width: 650px;
+  margin: 0;
+  color: #777267;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.admin-followups-refresh,
+.admin-followups-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e5dfd2;
+  border-radius: 8px;
+  background: #fff;
+  color: #514c40;
+  padding: 10px 13px;
+  font: 600 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.admin-followups-refresh:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.admin-followups-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-followups-filters button.active {
+  border-color: #173b2d;
+  background: #173b2d;
+  color: #fff;
+}
+
+.admin-followups-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #777267;
+  font-size: 12px;
+}
+
+.admin-followups-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-followups-card {
+  padding: 17px;
+  border: 1px solid #e9e3d8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px #30291a08;
+}
+
+.admin-followups-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.admin-followups-customer h3 {
+  margin: 0 0 5px;
+  color: #173b2d;
+  font-size: 15px;
+}
+
+.admin-followups-customer span {
+  color: #777267;
+  font-size: 12px;
+}
+
+.admin-followups-status {
+  flex-shrink: 0;
+  border-radius: 30px;
+  padding: 5px 9px;
+  background: #f1eee7;
+  color: #696253;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-followups-status.overdue {
+  background: #fbe9e6;
+  color: #a33e32;
+}
+
+.admin-followups-status.pending {
+  background: #fff4dc;
+  color: #93651b;
+}
+
+.admin-followups-status.completed {
+  background: #e8f3e9;
+  color: #28643b;
+}
+
+.admin-followups-status.cancelled {
+  background: #efefed;
+  color: #777;
+}
+
+.admin-followups-reason {
+  margin: 13px 0;
+  color: #38372f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-followups-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #777267;
+  font-size: 11px;
+}
+
+.admin-followups-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-followups-completion {
+  margin-top: 10px;
+  color: #28643b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.admin-followups-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 13px;
+}
+
+.admin-followups-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: #e9f4ec;
+  color: #205b35;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-followups-actions a:hover {
+  background: #dcecdf;
+}
+
+.admin-followups-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 150px;
+  padding: 22px;
+  border: 1px dashed #ded7ca;
+  border-radius: 12px;
+  color: #777267;
+  font-size: 13px;
+  text-align: center;
+}
+
+.admin-followups-state.error {
+  color: #a33e32;
+}
+
+.admin-followups-state button {
+  border: 0;
+  background: transparent;
+  color: #173b2d;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .admin-followups-header {
+    flex-direction: column;
+  }
+
+  .admin-followups-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-followups-refresh {
+    width: 100%;
+  }
+
+  .admin-followups-summary {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .admin-followups-card-top {
+    align-items: flex-start;
+  }
+}
